@@ -474,7 +474,9 @@ Model::AnimeNo Model::AddAnimation(const char* file)
 					XMVectorKeys::iterator prev = it[i];
 					--prev;
 					float rate = (time - prev->first) / (it[i]->first - prev->first);
-					result[i] = DirectX::XMVectorLerp(prev->second, it[i]->second, rate);
+					result[i] = i == 1
+					    ? DirectX::XMQuaternionSlerp(prev->second, it[i]->second, rate)
+					    : DirectX::XMVectorLerp(prev->second, it[i]->second, rate);
 				}
 			}
 
@@ -1079,7 +1081,9 @@ void Model::LerpTransform(Transform* pOut, const Transform& a, const Transform& 
 	};
 	for (int i = 0; i < 3; ++i)
 	{
-		vec[i][0] = DirectX::XMVectorLerp(vec[i][0], vec[i][1], rate);
+		vec[i][0] = i == 1
+		    ? DirectX::XMQuaternionSlerp(vec[i][0], vec[i][1], rate)
+		    : DirectX::XMVectorLerp(vec[i][0], vec[i][1], rate);
 	}
 	DirectX::XMStoreFloat3(&pOut->translate, vec[0][0]);
 	DirectX::XMStoreFloat4(&pOut->quaternion, vec[1][0]);

@@ -13,22 +13,22 @@ std::pair<bool, ECS::EntityID> ECS::Archetype::RemoveEntity(size_t index)
     size_t lastIndex = entities.size() - 1;
     EntityID movedEntity = entities[lastIndex];
 
-    // å…¨ã‚«ãƒ©ãƒ ã§å‰Šé™¤å®Ÿè¡Œ
+    // ‘SƒJƒ‰ƒ€‚ÅíœÀs
     for (auto& pair : columns) 
     {
         pair.second->RemoveSwap(index);
     }
 
-    // IDãƒªã‚¹ãƒˆã®å‰Šé™¤
+    // IDƒŠƒXƒg‚Ìíœ
     if (index != lastIndex) 
     {
         entities[index] = entities[lastIndex];
         entities.pop_back();
-        return { true, movedEntity }; // æœ«å°¾ãŒç§»å‹•ã—ã¦ããŸ
+        return { true, movedEntity }; // ––”ö‚ªˆÚ“®‚µ‚Ä‚«‚½
     }
     else 
     {
         entities.pop_back();
-        return { false, 0 }; // æœ«å°¾ãŒæ¶ˆãˆãŸã ã‘
+        return { false, 0 }; // ––”ö‚ªÁ‚¦‚½‚¾‚¯
     }
 }

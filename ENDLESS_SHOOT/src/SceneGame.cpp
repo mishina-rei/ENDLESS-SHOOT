@@ -69,7 +69,7 @@ void SceneGame::Init()
 		world.AddComponent<MeshRenderer>(entity, MeshRenderer(pModel));
 
 		// EnemyスクリプトとColliderを追加
-		BoxCollider enemyCol(Vector3(0.0f, 0.0f, 0.0f), Vector3(1.0f, 2.0f, 1.0f), Quaternion::Identity());
+		BoxCollider enemyCol(Vector3(0.0f, 0.75f, 0.0f), Vector3(1.0f, 1.5f, 1.0f), Quaternion::Identity());
 		enemyCol.tag = CollisionTag::ENEMY;
 		enemyCol.isStatic = false; // 衝突イベントを受け取るため
 		world.AddComponents<BoxCollider, EnemyTag>(entity, enemyCol, EnemyTag());

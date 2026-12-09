@@ -2,7 +2,7 @@
 
 #include "Input.h"
 
-//--- ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°
+//--- ƒOƒ[ƒoƒ‹•Ï”
 BYTE g_keyTable[256];
 BYTE g_oldTable[256];
 HWND g_hWnd;
@@ -13,7 +13,7 @@ float g_mouseDeltaY = 0;
 HRESULT InitInput(HWND hWnd)
 {
 	g_hWnd = hWnd;
-	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®çŠ¶æ…‹ã‚’å–å¾—
+	// ƒL[ƒ{[ƒh‚Ìó‘Ô‚ğæ“¾
 	GetKeyboardState(g_keyTable);
 	return S_OK;
 }
@@ -22,19 +22,19 @@ void UninitInput()
 }
 void UpdateInput()
 {
-	// å¤ã„ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®çŠ¶æ…‹ã‚’æ›´æ–°
+	// ŒÃ‚¢ƒL[ƒ{[ƒh‚Ìó‘Ô‚ğXV
 	memcpy_s(g_oldTable, sizeof(g_oldTable), g_keyTable, sizeof(g_keyTable));
-	// ç¾åœ¨ã®ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰ã®çŠ¶æ…‹ã‚’å–å¾—
+	// Œ»İ‚ÌƒL[ƒ{[ƒh‚Ìó‘Ô‚ğæ“¾
 	GetKeyboardState(g_keyTable);
 
-	// ãƒã‚¦ã‚¹ãƒ­ãƒƒã‚¯ã®åˆ‡ã‚Šæ›¿ãˆ
+	// ƒ}ƒEƒXƒƒbƒN‚ÌØ‚è‘Ö‚¦
 	if (IsKeyTrigger(VK_ESCAPE)) {
 		SetMouseLock(false);
 	}
 	if (IsKeyTrigger(VK_LBUTTON)) {
 		SetMouseLock(true);
 	}
-	// ãƒã‚¦ã‚¹ç§»å‹•é‡ã®åˆæœŸåŒ–
+	// ƒ}ƒEƒXˆÚ“®—Ê‚Ì‰Šú‰»
 	g_mouseDeltaX = 0;
 	g_mouseDeltaY = 0;
 
@@ -52,7 +52,7 @@ void UpdateInput()
 		g_mouseDeltaX = pt.x - cx;
 		g_mouseDeltaY = pt.y - cy;
 
-		// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã‚’ç”»é¢ä¸­å¤®ã«æˆ»ã™
+		// ƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ğ‰æ–Ê’†‰›‚É–ß‚·
 		POINT center = { cx, cy };
 		ClientToScreen(g_hWnd, &center);
 		SetCursorPos(center.x, center.y);
@@ -83,7 +83,7 @@ void SetMouseLock(bool lock)
 
 	if (g_isMouseLock)
 	{
-		// ãƒã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã‚’ç”»é¢ä¸­å¤®ã«è¨­å®š
+		// ƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ğ‰æ–Ê’†‰›‚Éİ’è
 		if (g_hWnd) {
 			RECT rc;
 			GetClientRect(g_hWnd, &rc);

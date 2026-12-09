@@ -92,7 +92,7 @@ void SceneStage2::Init()
 		pModel->SetPixelShader(ShaderList::GetPS(ShaderList::PS_LAMBERT));
 		world.AddComponent<MeshRenderer>(entity, MeshRenderer(pModel));
 
-		BoxCollider enemyCol(Vector3(0.0f, 0.0f, 0.0f), Vector3(1.0f, 1.5f, 1.0f), Quaternion::Identity());
+		BoxCollider enemyCol(Vector3(0.0f, 0.75f, 0.0f), Vector3(1.0f, 1.5f, 1.0f), Quaternion::Identity());
 		enemyCol.tag = CollisionTag::ENEMY;
 		enemyCol.isStatic = false;
 		world.AddComponent<BoxCollider>(entity, enemyCol);
@@ -120,7 +120,7 @@ void SceneStage2::Init()
 		pModel->SetPixelShader(ShaderList::GetPS(ShaderList::PS_LAMBERT));
 		world.AddComponent<MeshRenderer>(entity, MeshRenderer(pModel));
 
-		BoxCollider enemyCol(Vector3(0.0f, 0.0f, 0.0f), Vector3(1.0f, 1.5f, 1.0f), Quaternion::Identity());
+		BoxCollider enemyCol(Vector3(0.0f, 0.75f, 0.0f), Vector3(1.0f, 1.5f, 1.0f), Quaternion::Identity());
 		enemyCol.tag = CollisionTag::ENEMY;
 		enemyCol.isStatic = false;
 		world.AddComponent<BoxCollider>(entity, enemyCol);

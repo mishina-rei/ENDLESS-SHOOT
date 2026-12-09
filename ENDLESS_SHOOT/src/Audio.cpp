@@ -8,7 +8,7 @@
 
 #pragma comment(lib, "xaudio2.lib")
 
-// éŸ³å£°ãƒ‡ãƒ¼ã‚¿ç®¡ç†ç”¨æ§‹é€ ä½“
+// ‰¹ºƒf[ƒ^ŠÇ——p\‘¢‘Ì
 struct AudioData
 {
 	WAVEFORMATEX wfx;
@@ -20,23 +20,23 @@ static IXAudio2* g_pXAudio2 = nullptr;
 static IXAudio2MasteringVoice* g_pMasteringVoice = nullptr;
 static std::vector<AudioData*> g_audioList;
 
-// WAVãƒ•ã‚¡ã‚¤ãƒ«èª­ã¿è¾¼ã¿ãƒ˜ãƒ«ãƒ‘ãƒ¼
+// WAVƒtƒ@ƒCƒ‹“Ç‚İ‚İƒwƒ‹ƒp[
 bool LoadWav(const char* filename, WAVEFORMATEX& wfx, std::vector<BYTE>& buffer)
 {
 	std::ifstream file(filename, std::ios::binary);
 	if (!file.is_open()) return false;
 
-	// RIFFãƒãƒ£ãƒ³ã‚¯èª­ã¿è¾¼ã¿
+	// RIFFƒ`ƒƒƒ“ƒN“Ç‚İ‚İ
 	char chunkId[4];
 	file.read(chunkId, 4);
 	if (strncmp(chunkId, "RIFF", 4) != 0) return false;
 
-	file.seekg(4, std::ios::cur); // ãƒ•ã‚¡ã‚¤ãƒ«ã‚µã‚¤ã‚ºã¯ç„¡è¦–
+	file.seekg(4, std::ios::cur); // ƒtƒ@ƒCƒ‹ƒTƒCƒY‚Í–³‹
 
 	file.read(chunkId, 4);
 	if (strncmp(chunkId, "WAVE", 4) != 0) return false;
 
-	// ãƒãƒ£ãƒ³ã‚¯æ¢ç´¢
+	// ƒ`ƒƒƒ“ƒN’Tõ
 	while (file.read(chunkId, 4))
 	{
 		uint32_t chunkSize;
@@ -44,28 +44,28 @@ bool LoadWav(const char* filename, WAVEFORMATEX& wfx, std::vector<BYTE>& buffer)
 
 		if (strncmp(chunkId, "fmt ", 4) == 0)
 		{
-			// fmtãƒãƒ£ãƒ³ã‚¯
+			// fmtƒ`ƒƒƒ“ƒN
 			memset(&wfx, 0, sizeof(WAVEFORMATEX));
 			
-			// å°‘ãªãã¨ã‚‚PCMWAVEFORMAT(16byte)åˆ†ã¯èª­ã‚€
+			// ­‚È‚­‚Æ‚àPCMWAVEFORMAT(16byte)•ª‚Í“Ç‚Ş
 			uint32_t readSize = (chunkSize < sizeof(WAVEFORMATEX)) ? chunkSize : sizeof(WAVEFORMATEX);
 			file.read(reinterpret_cast<char*>(&wfx), readSize);
 
-			// èª­ã¿æ®‹ã—ãŒã‚ã‚Œã°ã‚¹ã‚­ãƒƒãƒ—
+			// “Ç‚İc‚µ‚ª‚ ‚ê‚ÎƒXƒLƒbƒv
 			if (chunkSize > readSize) {
 				file.seekg(chunkSize - readSize, std::ios::cur);
 			}
 		}
 		else if (strncmp(chunkId, "data", 4) == 0)
 		{
-			// dataãƒãƒ£ãƒ³ã‚¯
+			// dataƒ`ƒƒƒ“ƒN
 			buffer.resize(chunkSize);
 			file.read(reinterpret_cast<char*>(buffer.data()), chunkSize);
-			return true; // ãƒ‡ãƒ¼ã‚¿ã¾ã§èª­ã‚ãŸã‚‰æˆåŠŸã¨ã™ã‚‹
+			return true; // ƒf[ƒ^‚Ü‚Å“Ç‚ß‚½‚ç¬Œ÷‚Æ‚·‚é
 		}
 		else
 		{
-			// ãã®ä»–ã®ãƒãƒ£ãƒ³ã‚¯ã¯ã‚¹ã‚­ãƒƒãƒ—
+			// ‚»‚Ì‘¼‚Ìƒ`ƒƒƒ“ƒN‚ÍƒXƒLƒbƒv
 			file.seekg(chunkSize, std::ios::cur);
 		}
 	}
@@ -77,21 +77,21 @@ void InitAudio()
 {
 	HRESULT hr;
 	
-	// COMåˆæœŸåŒ–
+	// COM‰Šú‰»
 	hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
 
-	// XAudio2ã‚¨ãƒ³ã‚¸ãƒ³ã®ä½œæˆ
+	// XAudio2ƒGƒ“ƒWƒ“‚Ìì¬
 	hr = XAudio2Create(&g_pXAudio2, 0, XAUDIO2_DEFAULT_PROCESSOR);
 	if (FAILED(hr)) return;
 
-	// ãƒã‚¹ã‚¿ãƒ¼ãƒœã‚¤ã‚¹ã®ä½œæˆ
+	// ƒ}ƒXƒ^[ƒ{ƒCƒX‚Ìì¬
 	hr = g_pXAudio2->CreateMasteringVoice(&g_pMasteringVoice);
 	if (FAILED(hr)) return;
 }
 
 void UninitAudio()
 {
-	// ã‚½ãƒ¼ã‚¹ãƒœã‚¤ã‚¹ã®ç ´æ£„ã¨ãƒ¡ãƒ¢ãƒªè§£æ”¾
+	// ƒ\[ƒXƒ{ƒCƒX‚Ì”jŠü‚Æƒƒ‚ƒŠ‰ğ•ú
 	for (auto* data : g_audioList)
 	{
 		if (data->pSourceVoice)
@@ -103,14 +103,14 @@ void UninitAudio()
 	}
 	g_audioList.clear();
 
-	// ãƒã‚¹ã‚¿ãƒ¼ãƒœã‚¤ã‚¹ã®ç ´æ£„
+	// ƒ}ƒXƒ^[ƒ{ƒCƒX‚Ì”jŠü
 	if (g_pMasteringVoice)
 	{
 		g_pMasteringVoice->DestroyVoice();
 		g_pMasteringVoice = nullptr;
 	}
 
-	// XAudio2ã®è§£æ”¾
+	// XAudio2‚Ì‰ğ•ú
 	if (g_pXAudio2)
 	{
 		g_pXAudio2->Release();
@@ -127,14 +127,14 @@ int LoadSound(const char* filename)
 	AudioData* data = new AudioData();
 	data->pSourceVoice = nullptr;
 
-	// WAVèª­ã¿è¾¼ã¿
+	// WAV“Ç‚İ‚İ
 	if (!LoadWav(filename, data->wfx, data->buffer))
 	{
 		delete data;
 		return -1;
 	}
 
-	// ã‚½ãƒ¼ã‚¹ãƒœã‚¤ã‚¹ä½œæˆ
+	// ƒ\[ƒXƒ{ƒCƒXì¬
 	HRESULT hr = g_pXAudio2->CreateSourceVoice(&data->pSourceVoice, &data->wfx);
 	if (FAILED(hr))
 	{
@@ -153,18 +153,18 @@ void Play(int index, bool loop)
 	AudioData* data = g_audioList[index];
 	if (!data->pSourceVoice) return;
 
-	// ãƒãƒƒãƒ•ã‚¡ã®è¨­å®š
+	// ƒoƒbƒtƒ@‚Ìİ’è
 	XAUDIO2_BUFFER buffer = { 0 };
 	buffer.pAudioData = data->buffer.data();
 	buffer.Flags = XAUDIO2_END_OF_STREAM;
 	buffer.AudioBytes = (UINT32)data->buffer.size();
 	buffer.LoopCount = loop ? XAUDIO2_LOOP_INFINITE : 0;
 
-	// å†ç”Ÿä¸­ãªã‚‰åœæ­¢ã—ã¦ãƒãƒƒãƒ•ã‚¡ã‚’ã‚¯ãƒªã‚¢
+	// Ä¶’†‚È‚ç’â~‚µ‚Äƒoƒbƒtƒ@‚ğƒNƒŠƒA
 	data->pSourceVoice->Stop();
 	data->pSourceVoice->FlushSourceBuffers();
 
-	// ãƒãƒƒãƒ•ã‚¡ã‚’é€ä¿¡ã—ã¦å†ç”Ÿ
+	// ƒoƒbƒtƒ@‚ğ‘—M‚µ‚ÄÄ¶
 	data->pSourceVoice->SubmitSourceBuffer(&buffer);
 	data->pSourceVoice->Start();
 }
