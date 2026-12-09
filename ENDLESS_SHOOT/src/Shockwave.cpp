@@ -10,7 +10,7 @@ static constexpr float DAMAGE = 0.5f;
 
 void Shockwave::Update()
 {
-	// æ™‚é–“çµŒéã§æ¶ˆæ»…ã•ã›ã‚‹ãŸã‚ã®å¯¿å‘½æ›´æ–°
+	// ŠÔŒo‰ß‚ÅÁ–Å‚³‚¹‚é‚½‚ß‚Ìõ–½XV
 	lifeTime -= Time::GetDeltaTime();
 	if (lifeTime <= 0.0f)
 	{

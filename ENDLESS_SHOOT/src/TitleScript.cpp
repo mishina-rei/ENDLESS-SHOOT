@@ -29,7 +29,7 @@ void TitleScript::Update()
 {
 	UpdateCamera();
 
-	// 繧ｨ繝ｳ繧ｿ繝ｼ繧ｭ繝ｼ縺ｧ繧ｲ繝ｼ繝繧ｷ繝ｼ繝ｳ縺ｸ驕ｷ遘ｻ
+	// エンターキーでゲームシーンへ遷移
 	if (IsKeyTrigger(VK_RETURN))
 	{
 		Play(titleDecideSE);

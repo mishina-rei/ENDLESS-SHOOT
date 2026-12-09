@@ -7,7 +7,7 @@
 
 class ShaderList
 {
-	// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®ç¨®é¡
+	// ƒVƒF[ƒ_[‚Ìí—Ş
 public:
 	enum VSKind
 	{
@@ -24,7 +24,7 @@ public:
 		PS_TOON, // SetMaterial, SetLight
 		PS_FOG, // SetMaterial, SetLight,SetFog
 		PS_SHADOW,
-		PS_SKY,	// ã‚¹ã‚«ã‚¤ãƒ‰ãƒ¼ãƒ ç”¨
+		PS_SKY,	// ƒXƒJƒCƒh[ƒ€—p
 		PS_KIND_MAX
 	};
 
@@ -36,11 +36,11 @@ public:
 	static void Init();
 	static void Uninit();
 
-	// ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã®å–å¾—
+	// ƒVƒF[ƒ_[‚Ìæ“¾
 	static VertexShader* GetVS(VSKind vs);
 	static PixelShader* GetPS(PSKind ps);
 
-	// å®šæ•°ãƒãƒƒãƒ•ã‚¡ã®è¨­å®š
+	// ’è”ƒoƒbƒtƒ@‚Ìİ’è
 	static void SetWVP(DirectX::XMFLOAT4X4* wvp);
 	static void SetBones(DirectX::XMFLOAT4X4* bones200);
 	static void SetMaterial(const Model::Material& material);

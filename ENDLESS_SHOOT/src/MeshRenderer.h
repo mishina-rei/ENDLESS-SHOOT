@@ -6,9 +6,9 @@
 
 struct MeshRenderer
 {
-	std::shared_ptr<Model> pModel = nullptr;	// ãƒ¢ãƒ‡ãƒ«ãƒ‡ãƒ¼ã‚¿
-	bool isVisible = true;						// è¡¨ç¤ºã™ã‚‹ã‹ã©ã†ã‹
-	Vector4 color = { 1.0f, 1.0f, 1.0f, 1.0f };	// è‰²
+	std::shared_ptr<Model> pModel = nullptr;	// ƒ‚ƒfƒ‹ƒf[ƒ^
+	bool isVisible = true;						// •\¦‚·‚é‚©‚Ç‚¤‚©
+	Vector4 color = { 1.0f, 1.0f, 1.0f, 1.0f };	// F
 
 	MeshRenderer()
 	{

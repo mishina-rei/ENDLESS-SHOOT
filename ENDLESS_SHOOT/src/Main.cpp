@@ -18,11 +18,11 @@
 HRESULT Init(HWND hWnd, UINT width, UINT height)
 {
 	HRESULT hr;
-	// DirectXã®åˆæœŸåŒ–
+	// DirectX‚Ì‰Šú‰»
 	hr = InitDirectX(hWnd, width, height, false);
 	if (FAILED(hr)) { return hr; }
 
-	// å„ç¨®ã‚·ã‚¹ãƒ†ãƒ ã®åˆæœŸåŒ–
+	// ŠeíƒVƒXƒeƒ€‚Ì‰Šú‰»
 	Geometory::Init();
 	Sprite::Init();
 	InitInput(hWnd);
@@ -59,7 +59,7 @@ void Draw()
 {
 	BeginDrawDirectX();
 
-	// ãƒ‡ãƒãƒƒã‚°ç”¨ã®æç”»
+	// ƒfƒoƒbƒO—p‚Ì•`‰æ
 #ifdef _DEBUG
 
 	DirectX::XMFLOAT4 lineColor(0.5f, 0.5f, 0.5f, 1.0f);
@@ -81,7 +81,7 @@ void Draw()
 		pos[0].z = pos[1].z = -grid;
 		Geometory::AddLine(pos[0], pos[1], lineColor);
 	}
-	// åº§æ¨™è»¸ã®æç”»
+	// À•W²‚Ì•`‰æ
 	Geometory::AddLine(DirectX::XMFLOAT3(0,0,0), DirectX::XMFLOAT3(size,0,0), DirectX::XMFLOAT4(1,0,0,1));
 	Geometory::AddLine(DirectX::XMFLOAT3(0,0,0), DirectX::XMFLOAT3(0,size,0), DirectX::XMFLOAT4(0,1,0,1));
 	Geometory::AddLine(DirectX::XMFLOAT3(0,0,0), DirectX::XMFLOAT3(0,0,size), DirectX::XMFLOAT4(0,0,1,1));
@@ -90,7 +90,7 @@ void Draw()
 
 	Geometory::DrawLines();
 
-	// ã‚«ãƒ¡ãƒ©ã®æ“ä½œ
+	// ƒJƒƒ‰‚Ì‘€ì
 	static bool camAutoSwitch = false;
 	static bool camUpDownSwitch = true;
 	static float camAutoRotate = 1.0f;
@@ -111,7 +111,7 @@ void Draw()
 		sinf(camAutoRotate) * 5.0f,
 		0.0f);
 
-	// è¡Œåˆ—ã®ã‚»ãƒƒãƒˆ
+	// s—ñ‚ÌƒZƒbƒg
 	DirectX::XMFLOAT4X4 mat[2];
 	DirectX::XMStoreFloat4x4(&mat[0], DirectX::XMMatrixTranspose(
 		DirectX::XMMatrixLookAtLH(
