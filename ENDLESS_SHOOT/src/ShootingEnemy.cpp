@@ -1,4 +1,5 @@
 #include "ShootingEnemy.h"
+#include "EffekseerManager.h"
 #include "Collider.h"
 #include "Component.h"
 #include "Defines.h"
@@ -259,7 +260,7 @@ void ShootingEnemy::OnCollisionEnter(ECS::EntityID other)
 	auto& collider = world->GetComponent<BoxCollider>(other);
 
 	// プレイヤーの弾と当たったらダメージ
-	if (collider.tag == CollisionTag::BULLET)
+	if (collider.tag == CollisionTag::BULLET && hp > 0)
 	{
 		hp -= PlayerManager::GetAttackPower();
 		damageTimer = 0.5f;
@@ -267,6 +268,7 @@ void ShootingEnemy::OnCollisionEnter(ECS::EntityID other)
 		if (hp <= 0)
 		{
 			Play(deathSE);
+			EffekseerManager::Play("Assets/Effect/EnemyBurst.efkefc", GetComponent<Transform>().position);
 			ECS::EntityID id = this->entityId;
 			Push([id](ECS::World& w) {
 				w.DeleteEntity(id);

@@ -65,10 +65,10 @@ void EnemyGenerator::Create(ECS::World& world, const Vector3& position)
 	{
 		// îÚçsÇ∑ÇÈìG (FlyingEnemy)
 		Model* pModel = new Model();
-		pModel->Load("Assets/Model/Voletir.fbx"); // ÉÇÉfÉãÇÕó¨óp
+		pModel->Load("Assets/Model/Volepik_Adjusted.fbx"); 
 		pModel->SetVertexShader(ShaderList::GetVS(ShaderList::VS_ANIME));
 		pModel->SetPixelShader(ShaderList::GetPS(ShaderList::PS_LAMBERT));
-		pModel->AddAnimation("Assets/Model/Anim_Voletir_06_OpenVault_Idle.fbx");
+		pModel->AddAnimation("Assets/Model/Anim_Volepik_01_Idle_Fly_Adjusted.fbx");
 		MeshRenderer mr(pModel);
 		mr.color = Vector4(0.5f, 0.5f, 1.0f, 1.0f); // ê¬Ç¡Ç€Ç≠Ç∑ÇÈ
 		world.AddComponent<MeshRenderer>(entity, mr);

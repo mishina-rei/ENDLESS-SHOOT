@@ -33,16 +33,16 @@ void Player::OnCreate()
 	ECS::EntityID ID = this->entityId;
 	Push([this, ID](ECS::World& world)
 		{
-			// Transform?R???|?[?l???g?????
+			// Transform
 			Transform transform;
 			transform.position = spawnPosition;
 			world.AddComponent<Transform>(ID, transform);
 
-			// Rigidbody?????
+			// Rigidbody
 			Rigidbody rb;
 			world.AddComponent<Rigidbody>(ID, rb);
 
-			// BoxCollider?????
+			// BoxCollider
 			BoxCollider boxCollider(Vector3(0.0f, PLAYER_LENGTH * 0.5f, 0.0f), Vector3(1.0f, PLAYER_LENGTH, 1.0f), Quaternion::Identity(), false);
 			boxCollider.isStatic = false;
 			boxCollider.tag = CollisionTag::PLAYER;
