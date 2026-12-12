@@ -82,6 +82,7 @@ private:
 
 	/** @brief 現在の反動オフセット */
 	Vector3 currentRecoil;
+	bool hasPendingMuzzleFlash = false;
 
 	/** @brief ヒットマーカーUIのID */
 	ECS::EntityID hitMarkerId;

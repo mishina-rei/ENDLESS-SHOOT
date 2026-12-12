@@ -13,6 +13,7 @@
 #include "PlayerManager.h"
 
 constexpr Vector3 OFFSET = Vector3(0.6f, -0.4f, 0.7f);
+constexpr Vector3 MUZZLE_LOCAL_POSITION = Vector3(0.0f, 0.14f, 1.62f);
 
 Gun::Gun(ECS::EntityID _playerId):
 	cameraId(_playerId),
@@ -214,7 +215,31 @@ void Gun::LateUpdate()
 		// 座標と回転を更新
 		myTransform.position = playerTransform.position + rotatedOffset;
 		myTransform.rotation = playerTransform.rotation;
+
+		if (hasPendingMuzzleFlash)
+		{
+			const Vector3 scaledMuzzlePosition(
+				MUZZLE_LOCAL_POSITION.x * myTransform.scale.x,
+				MUZZLE_LOCAL_POSITION.y * myTransform.scale.y,
+				MUZZLE_LOCAL_POSITION.z * myTransform.scale.z);
+
+			// エフェクトの再生位置を計算
+			const Vector3 muzzlePosition = myTransform.position + myTransform.rotation * scaledMuzzlePosition;
+			const auto handle = EffekseerManager::Play("Assets/Effect/AR_MuzzleFlash.efkefc", muzzlePosition);
+
+			if (handle >= 0)
+			{
+				const Vector3 forward = myTransform.rotation * Vector3(0.0f, 0.0f, 1.0f);
+				float pitch = std::atan2(-forward.y, std::hypot(forward.x, forward.z));
+				const float yaw = std::atan2(forward.x, forward.z);
+
+				pitch += DirectX::XM_PIDIV2;	// エフェクトの初期向きが上向きなので、ピッチを90度加算して調整
+
+				EffekseerManager::SetRotation(handle, Vector3(pitch, yaw, 0.0f));
+			}
+		}
 	}
+	hasPendingMuzzleFlash = false;
 }
 
 void Gun::OnDestroy()
@@ -234,8 +259,9 @@ void Gun::Shoot()
 	}
 
 	currentAmmo--;
+	hasPendingMuzzleFlash = true;
 
-	// 発砲処理
+	// 発砲音
 	Play(shootSE);
 
 	// 反動を加える (手前に引く + ランダムなブレ)

@@ -8,6 +8,7 @@
 #include "CameraSystem.h"
 #include "GameManager.h"
 #include "PlayerManager.h"
+#include "EffekseerManager.h"
 
 static constexpr float ATTACK_RANGE = 1.8f;
 static constexpr float SPEED = 1.0f;
@@ -16,6 +17,8 @@ static constexpr float ATTACK_COOLDOWN = 2.0f;
 static constexpr float SPEED_MAX = 8.0f;
 static constexpr float HP_OFFSET = 1.8f;
 static constexpr float HP_LENGTH = 0.8f;
+static constexpr float HP_HEIGHT = 0.1f;
+static constexpr float LENGTH = 1.5f;		// 敵の大きさ
 
 Enemy::Enemy():
 	speed(SPEED),
@@ -198,6 +201,10 @@ void Enemy::Update()
 					w.AddComponent<Script>(id, script);
 				});
 
+				// 着地エフェクト
+				Vector3 effectPos = myTrans.position + Vector3(0.0f, -LENGTH * 0.5f, 0.0f);
+				EffekseerManager::Play("Assets/Effect/LandingImpact.efkefc", effectPos);
+
 				currentState = State::WAIT;
 				waitTimer = 0.0f;
 			}
@@ -273,14 +280,21 @@ void Enemy::OnCollisionEnter(ECS::EntityID other)
 	auto& collider = world->GetComponent<BoxCollider>(other);
 		
 	// 弾と当たったらダメージ
-	if (collider.tag == CollisionTag::BULLET)
+	if (collider.tag == CollisionTag::BULLET && hp > 0)
 	{
 		hp -= PlayerManager::GetAttackPower();
 		damageTimer = 0.5f; // 0.5秒間点滅
 
 		if (hp <= 0)
 		{
+			// 死亡音再生
 			Play(deathSE);
+
+			// 死亡エフェクト
+			Vector3 effectPos = GetComponent<Transform>().position + Vector3(0.0f, LENGTH * 0.5f, 0.0f);
+			EffekseerManager::Play("Assets/Effect/EnemyBurst.efkefc", effectPos);
+
+			// 自身を削除するコマンドをPush
 			ECS::EntityID id = this->entityId;
 			Push([id](ECS::World& w) {
 				w.DeleteEntity(id);

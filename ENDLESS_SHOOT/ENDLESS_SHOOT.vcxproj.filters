@@ -309,6 +309,12 @@
     <ClInclude Include="src\Vector.h">
       <Filter>ヘッダー ファイル\Framework\Core</Filter>
     </ClInclude>
+    <ClInclude Include="src\SkyDome.h">
+      <Filter>ヘッダー ファイル\Framework\Component</Filter>
+    </ClInclude>
+    <ClInclude Include="src\Time.h">
+      <Filter>ヘッダー ファイル\Framework\Core</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Startup.cpp">
@@ -494,11 +500,15 @@
     <ClCompile Include="src\Sprite.cpp">
       <Filter>ソース ファイル\Framework\Core</Filter>
     </ClCompile>
+    <ClCompile Include="src\Time.cpp">
+      <Filter>ソース ファイル\Framework\Core</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="src\Shader\PS_Lambert.hlsl" />
     <FxCompile Include="src\Shader\PS_Shadow.hlsl" />
     <FxCompile Include="src\Shader\VS_Shadow.hlsl" />
     <FxCompile Include="src\Shader\VS_World.hlsl" />
+    <FxCompile Include="src\Shader\PS_Sky.hlsl" />
   </ItemGroup>
 </Project>

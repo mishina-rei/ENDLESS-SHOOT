@@ -50,6 +50,7 @@ void Bullet::OnCollisionEnter(ECS::EntityID other)
                 }
             }
 
+			// ヒットマーカーを表示する
             if (world->HasComponent<Script>(gunId))
             {
                 auto& scriptComp = world->GetComponent<Script>(gunId);
