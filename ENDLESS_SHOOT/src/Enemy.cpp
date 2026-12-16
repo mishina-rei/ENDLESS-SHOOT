@@ -65,7 +65,7 @@ void Enemy::OnCreate()
 		world.AddComponent<Transform>(hpBarId, t);
 
 		SpriteRenderer sr;
-			sr.SetTexture("Assets/Texture/white.png");
+		sr.SetTexture("Assets/Texture/white.png");
 		sr.size = Vector2({1.0f, 1.0f});
 		sr.color = Vector4(1.0f, 0.0f, 0.0f, 1.0f);
 		sr.pivot = Vector2({0.0f, 0.5f});

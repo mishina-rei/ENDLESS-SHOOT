@@ -8,7 +8,7 @@
 static constexpr float MAX_PITCH = 89.0f;
 static constexpr float MIN_PITCH = -50.0f;
 
-static constexpr float SENSITIVITY = 0.05f;
+static constexpr float SENSITIVITY = 3.0f;
 
 PlayerCamera::PlayerCamera(ECS::EntityID _playerId):
 	playerId(_playerId),
@@ -40,8 +40,8 @@ void PlayerCamera::Update()
 	float dy = (float)GetMouseDeltaY();
 
 	// 回転角度の更新
-	yaw += dx * sensitivity;
-	pitch += dy * sensitivity;
+	yaw += dx * sensitivity * Time::GetDeltaTime();
+	pitch += dy * sensitivity * Time::GetDeltaTime();
 
 	// 上下の回転制限 (真上・真下まで行かないように)
 	if (pitch > MAX_PITCH) pitch = MAX_PITCH;

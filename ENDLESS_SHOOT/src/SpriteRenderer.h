@@ -11,6 +11,7 @@ enum class SpriteLayer
 	UI_Front,
 	Overlay,
 	Text,
+
 };
 
 struct SpriteRenderer
